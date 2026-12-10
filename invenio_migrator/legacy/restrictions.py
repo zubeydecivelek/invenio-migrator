@@ -163,8 +163,12 @@ def dump_record_grants(recid):
     get_fieldvalues = _get_fieldvalues()
     owner_tags, viewer_tags = _get_grant_tags()
     return dict(
-        owners=dict((t, get_fieldvalues(recid, t)) for t in owner_tags),
-        viewers=dict((t, get_fieldvalues(recid, t)) for t in viewer_tags),
+        owners=dict(
+            (t, [v.lower() for v in get_fieldvalues(recid, t)])
+            for t in owner_tags),
+        viewers=dict(
+            (t, [v.lower() for v in get_fieldvalues(recid, t)])
+            for t in viewer_tags),
     )
 
 
